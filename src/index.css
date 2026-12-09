@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --kf-offwhite: #F8F5F0;
+    --kf-pearl: #F0E8DD;
+    --kf-beige-light: #E8DDD0;
+    --kf-beige-sophisticated: #B19B83;
+    --kf-champagne: #D6BE96;
+    --kf-gold-soft: #C5A572;
+    --kf-brown-elegant: #594A3D;
+    --kf-ink-soft: #202020;
+
+    --font-serif-editorial: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --font-sans-ui: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  }
+
+  html {
+    background-color: var(--kf-offwhite);
+    color: var(--kf-ink-soft);
+    font-family: var(--font-sans-ui);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--kf-offwhite);
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif-editorial);
+}
+
+.font-ui {
+  font-family: var(--font-sans-ui);
+}
+
+/* Luxury Liquid Glass & Chroma Glass Surfaces */
+.liquid-glass-card {
+  position: relative;
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 253, 249, 0.72) 0%,
+    rgba(248, 245, 240, 0.56) 48%,
+    rgba(232, 221, 208, 0.44) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 12px 32px -12px rgba(89, 74, 61, 0.14),
+    0 3px 10px -2px rgba(197, 165, 114, 0.10),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 2px rgba(177, 155, 131, 0.16);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 260ms ease,
+    background 260ms ease;
+  will-change: transform;
+}
+
+@supports (backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px)) {
+  .liquid-glass-card {
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    backdrop-filter: blur(20px) saturate(140%);
+    background: linear-gradient(
+      135deg,
+      rgba(255, 253, 249, 0.62) 0%,
+      rgba(248, 245, 240, 0.44) 52%,
+      rgba(232, 221, 208, 0.36) 100%
+    );
+  }
+}
+
+@supports not ((backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px))) {
+  .liquid-glass-card {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 253, 249, 0.94) 0%,
+      rgba(240, 232, 221, 0.92) 100%
+    );
+  }
+}
+
+/* Primary Champagne Liquid Glass Surface (Botão 01 - WhatsApp) */
+.liquid-glass-champagne {
+  position: relative;
+  border-radius: 22px;
+  background: linear-gradient(
+    130deg,
+    rgba(248, 240, 226, 0.78) 0%,
+    rgba(214, 190, 150, 0.56) 46%,
+    rgba(197, 165, 114, 0.42) 100%
+  );
+  border: 1px solid rgba(255, 250, 242, 0.85);
+  box-shadow:
+    0 18px 38px -12px rgba(89, 74, 61, 0.22),
+    0 6px 16px -4px rgba(197, 165, 114, 0.24),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -1.5px 3px rgba(177, 155, 131, 0.28);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 260ms ease;
+  will-change: transform;
+}
+
+@supports (backdrop-filter: blur(22px)) or (-webkit-backdrop-filter: blur(22px)) {
+  .liquid-glass-champagne {
+    -webkit-backdrop-filter: blur(22px) saturate(155%);
+    backdrop-filter: blur(22px) saturate(155%);
+    background: linear-gradient(
+      130deg,
+      rgba(252, 246, 236, 0.74) 0%,
+      rgba(214, 190, 150, 0.50) 48%,
+      rgba(197, 165, 114, 0.38) 100%
+    );
+  }
+}
+
+@supports not ((backdrop-filter: blur(22px)) or (-webkit-backdrop-filter: blur(22px))) {
+  .liquid-glass-champagne {
+    background: linear-gradient(
+      130deg,
+      rgba(246, 236, 220, 0.96) 0%,
+      rgba(214, 190, 150, 0.94) 100%
+    );
+  }
+}
+
+/* Specular Chroma Glass Edge Ring (Strictly Pearl, Champagne & Soft Gold) */
+.chroma-glass-edge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(214, 190, 150, 0.65) 28%,
+    rgba(248, 245, 240, 0.4) 55%,
+    rgba(197, 165, 114, 0.7) 82%,
+    rgba(255, 255, 255, 0.9) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Subtle Hover & Active Micro-Interactions */
+@media (hover: hover) {
+  .liquid-glass-card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 18px 36px -12px rgba(89, 74, 61, 0.18),
+      0 4px 14px -2px rgba(197, 165, 114, 0.18),
+      inset 0 1px 2px rgba(255, 255, 255, 0.95);
+  }
+
+  .liquid-glass-champagne:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 22px 44px -12px rgba(89, 74, 61, 0.25),
+      0 8px 20px -4px rgba(197, 165, 114, 0.30),
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.98);
+  }
+}
+
+.liquid-glass-card:active,
+.liquid-glass-champagne:active {
+  transform: scale(0.978) translateY(0);
+}
+
+/* Delicate Champagne Shimmer */
+@keyframes champagneShimmer {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  55% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-champagne-shimmer {
+  animation: champagneShimmer 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Safe area bottom padding for iOS notch / home indicator */
+.pb-safe-bottom {
+  padding-bottom: max(1.75rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-champagne-shimmer {
+    animation: none !important;
+    display: none;
+  }
+
+  .liquid-glass-card,
+  .liquid-glass-champagne {
+    transition: none !important;
+  }
+}

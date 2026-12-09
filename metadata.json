@@ -1,0 +1,6 @@
+{
+  "name": "Dra. Klívia Finzer – Dermatologista",
+  "description": "Link da BIO exclusivo da Dra. Klívia Finzer, Dermatologista em Rio Verde – GO. Agende sua consulta, veja a localização da clínica e avalie seu atendimento.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
